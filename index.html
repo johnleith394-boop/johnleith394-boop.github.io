@@ -508,6 +508,10 @@
       </div>
       <div class="contact-actions">
         <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener">Join Muse — code DSACJ6</a>
+        <div class="copy-row">
+          <span class="email" id="museCode">DSACJ6</span>
+          <button class="copy-btn" type="button" id="copyCodeBtn">Copy code</button>
+        </div>
       </div>
     </section>
   </div>
@@ -523,6 +527,7 @@
       <a href="#services">What I do</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a href="#built-with-muse">Built with Muse</a>
     </nav>
   </div>
 </footer>
@@ -566,6 +571,21 @@
         document.body.removeChild(ta);
       }
     });
+
+    // Copy Muse referral code
+    var copyCodeBtn = document.getElementById('copyCodeBtn');
+    if (copyCodeBtn) {
+      copyCodeBtn.addEventListener('click', function () {
+        var code = document.getElementById('museCode').textContent.trim();
+        function doneCode() {
+          copyCodeBtn.textContent = 'Copied';
+          setTimeout(function () { copyCodeBtn.textContent = 'Copy code'; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(doneCode, doneCode);
+        } else { doneCode(); }
+      });
+    }
   })();
 </script>
 </body>
